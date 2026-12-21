@@ -5,30 +5,31 @@ A dark Omarchy theme with a bright orange accent, high-contrast text, and a coll
 ## Features
 
 - Dark, high-contrast color palette with `#ff9f0a` orange accents
-- Rounded window corners
+- Rounded window corners when installed as a local theme that includes `hyprland.lua`
 - Eight high-resolution space and spacecraft wallpapers
 - Optional automatic wallpaper rotation every 30 minutes
 
-## Install
+## Install a pinned snapshot
 
-Clone or install this repository as an Omarchy theme:
+For a reproducible installation, use this reviewed commit:
 
 ```bash
-omarchy theme install https://github.com/mheikkila64/spaceships-one-by-zifnap.git
+git clone https://github.com/mheikkila64/spaceships-one-by-zifnap.git \
+  "$HOME/.cache/spaceships-one-by-zifnap"
+git -C "$HOME/.cache/spaceships-one-by-zifnap" checkout 317ceb2832bb525ccb2aee80f8302538f66c4602
+mkdir -p "$HOME/.config/omarchy/themes/spaceships-one-by-zifnap"
+git -C "$HOME/.cache/spaceships-one-by-zifnap" archive 317ceb2832bb525ccb2aee80f8302538f66c4602 \
+  | tar -x -C "$HOME/.config/omarchy/themes/spaceships-one-by-zifnap"
 omarchy theme set "Spaceships One by Zifnap"
 ```
 
-For a manual installation, copy the repository directory to:
+The pinned snapshot does not contain a `.git` directory. Omarchy treats it as a local theme and loads its `hyprland.lua`; review that file before applying the theme because it is executable configuration.
 
-```text
-~/.config/omarchy/themes/spaceships-one-by-zifnap
-```
+Alternatively, `omarchy theme install https://github.com/mheikkila64/spaceships-one-by-zifnap.git` follows the repository's current default branch, so it is not commit-pinned. Omarchy intentionally excludes Lua files from Git-installed themes for safety; in that installation mode the theme-specific rounded-corner override is not applied.
 
-Then run:
+## Wallpaper rights
 
-```bash
-omarchy theme set "Spaceships One by Zifnap"
-```
+The wallpaper images were selected from a local collection. Their original sources and redistribution licenses have not been independently verified. Do not assume the images are public domain or covered by a license for reuse; verify each image's rights with its original source before redistributing it. This repository does not grant additional rights to the images.
 
 ## Automatic wallpaper rotation
 
