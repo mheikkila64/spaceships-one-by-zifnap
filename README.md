@@ -2,6 +2,10 @@
 
 A dark Omarchy theme with a bright orange accent, high-contrast text, and a collection of spacecraft and space-art wallpapers.
 
+## Preview
+
+![Spaceships One by Zifnap desktop preview](preview.png)
+
 ## Features
 
 - Dark, high-contrast color palette with `#ff9f0a` orange accents
